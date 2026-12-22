@@ -1,0 +1,97 @@
+name: Validate and publish Entelloq
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate content, navigation and scripts
+        run: |
+          node scripts/check-network.cjs
+          node qa/reference-launch/preservation.cjs
+          node --check launch-motion.js
+          node --check dissection-media.js
+          node scripts/build-site.cjs
+      - name: Install the existing browser-test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-save --ignore-scripts playwright@1.64.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Exercise the exact publication artifact
+        env:
+          PLAYWRIGHT_PATH: ${{ runner.temp }}/browser/node_modules/playwright
+          ENTELLOQ_QA_URL: http://127.0.0.1:8766/
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory .publish > "$RUNNER_TEMP/site-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          node scripts/wait-server.cjs
+          node qa/reference-launch/browser-check.cjs
+      - name: Retain browser failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gateway-browser-failure
+          path: qa/reference-launch/browser-results
+          if-no-files-found: ignore
+      - name: Upload the tested publication artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: .publish
+
+  deploy:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Verify publishing source and current commit
+        id: release
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import json, os, urllib.request
+
+          def github(path):
+              request = urllib.request.Request(
+                  os.environ['GITHUB_API_URL'] + '/repos/' + os.environ['GITHUB_REPOSITORY'] + path,
+                  headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                           'Accept': 'application/vnd.github+json',
+                           'X-GitHub-Api-Version': '2022-11-28'})
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  return json.load(response)
+
+          if github('/pages').get('build_type') != 'workflow':
+              raise SystemExit('Set Settings > Pages > Source to GitHub Actions before releasing. Branch publishing bypasses this validation gate.')
+          current = github('/commits/main')['sha'] == os.environ['GITHUB_SHA']
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write('current=' + str(current).lower() + '\n')
+          if not current:
+              print('::notice::A newer main commit exists; this validated artifact will not replace it.')
+      - name: Deploy the tested artifact
+        if: steps.release.outputs.current == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4

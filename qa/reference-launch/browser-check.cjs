@@ -6,6 +6,7 @@ const base = process.env.ENTELLOQ_QA_URL || 'http://127.0.0.1:8766/';
 const output = path.join(__dirname,'browser-results');
 fs.mkdirSync(output,{recursive:true});
 const results = [], errors = [], badAssets = [], cancelledMedia = [];
+const clippingRequests=[];
 let browser, context, page;
 let config;
 const productIds = ['physics','biology'];
@@ -43,9 +44,10 @@ async function clickEscape(opener,panel,cls='open') {
   assert.equal(await page.locator(panel).evaluate((el,cls)=>el.classList.contains(cls),cls),false);
 }
 (async()=>{
-  browser=await chromium.launch({headless:true});
+  browser=await chromium.launch({headless:true,...(process.env.BROWSER_CHANNEL?{channel:process.env.BROWSER_CHANNEL}:{})});
   context=await browser.newContext({viewport:{width:1440,height:1000}});
   page=await context.newPage();
+  page.on('request',request=>{if(request.url().includes('/assets/press/'))clippingRequests.push(request.url());});
   page.on('pageerror',error=>errors.push(error.message));
   page.on('response',response=>{if(response.url().startsWith(base)&&response.status()>=400)badAssets.push({url:response.url(),status:response.status()});});
   page.on('requestfailed',request=>{
@@ -62,7 +64,7 @@ async function clickEscape(opener,panel,cls='open') {
     assert.deepEqual(config.products,productIds);
     assert.equal(await page.locator('#tabbar [role=tab]').count(),2);
     assert.equal(await page.locator('#eqx-list a').count(),3);
-    assert.equal(config.resources,7);
+    assert.equal(config.resources,8);
     assert.equal(await page.locator('#res-grid [data-res]').count(),config.resources);
     assert.equal(await page.locator('#proof-grid [data-launch]').count(),config.proof);
     assert.equal(await page.locator('[data-launch="quant"],a[href*="quant.entelloq.com"]').count(),0);
@@ -70,6 +72,21 @@ async function clickEscape(opener,panel,cls='open') {
     assert.equal(await page.locator('.dissection-grid video').count(),3);
     assert.equal(await page.locator('.sandbox-grid video').count(),2);
     assert.equal(await page.locator('#dissection-title').innerText(),'Learning, in motion.');
+  });
+  await check('Verified press and print clipping are accessible without an initial image download',async()=>{
+    assert.deepEqual(clippingRequests,[],'Print clipping should not download before opening');
+    assert.equal(await page.locator('#press time[datetime="2026-12-20"]').innerText(),'20 December 2026');
+    assert.equal(await page.locator('#press time[datetime="2026-09-29"]').innerText(),'29 September 2026');
+    for(const url of [ceoURL,'https://southasianherald.com/the-ai-tutor-has-entered-the-classroom/']){
+      assert.equal(await page.locator('#press a[href="'+url+'"]').count(),1);
+    }
+    const summary=page.locator('.press-clipping summary');
+    await summary.focus();await page.keyboard.press('Enter');
+    await page.waitForFunction(()=>{const i=document.querySelector('.press-clipping img');return i.complete&&i.naturalWidth>0});
+    assert.ok(clippingRequests.length>0);
+    assert.equal(await page.locator('.press-clipping').evaluate(el=>el.open),true);
+    await summary.focus();await page.keyboard.press('Enter');
+    assert.equal(await page.locator('.press-clipping').evaluate(el=>el.open),false);
   });
   await check('All product tabs expose the correct content and app destination',async()=>{
     for(const id of productIds){
@@ -93,7 +110,7 @@ async function clickEscape(opener,panel,cls='open') {
       // "quant" remains a legitimate prefix of the preserved quantum-physics topic.
       if(query!=='Quant')assert.ok(text.includes('No'),query+' should have no result');
     }
-    for(const [query,expected] of [['projectile','Physics Entelloq'],['DNA','Biology Entelloq'],['CEO Magazine','The CEO Magazine feature'],['founder','Leadership']]){
+    for(const [query,expected] of [['projectile','Physics Entelloq'],['DNA','Biology Entelloq'],['CEO Magazine','The CEO Magazine feature'],['classroom','The AI Tutor Has Entered the Classroom'],['founder','Leadership']]){
       await page.locator('#pal-input').fill(query);
       assert.ok((await page.locator('#pal-list').innerText()).includes(expected),query+' missing '+expected);
     }

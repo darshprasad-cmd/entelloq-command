@@ -1,5 +1,13 @@
 # Entelloq Networks — entelloq.com
 
+## Current update — 22 December 2026
+
+The launch now includes the December South Asian Herald article and supplied print clipping alongside the verified CEO Magazine profile. Dates distinguish the print issue from online publication. The clipping loads on demand. Current company copy, social preview and app navigation describe Physics and Biology; historical QA fixtures remain unchanged and are excluded from publishing.
+
+`node scripts/build-site.cjs` creates the runtime-only `.publish` artifact. The new GitHub Actions workflow validates content and exercises that exact artifact in Chromium before uploading and deploying it. **Before merging this workflow, change Settings → Pages → Source to GitHub Actions**; legacy branch publishing otherwise bypasses the test gate. Only the current main commit may deploy. Failed checks must be repaired and rerun; rollback uses a validated revert.
+
+Local browser tests accept `PLAYWRIGHT_PATH`, `BROWSER_CHANNEL` (for example `msedge`) and `ENTELLOQ_QA_URL`. Run the documented checks below against `.publish`; production is a separate release step. The generated social preview source is `qa/social-card.html`, rendered with `node scripts/render-social-card.cjs`.
+
 ## Current launch: the original layout, refined (16 October 2026)
 
 The original Earth horizon, left headline and three compact product cards are restored at the user's request. The rest of the complete company and product page follows its earlier order. `launch-realism.css` adds realistic glass edges, contact shadows and subtle horizon light inside that existing composition. Current app interiors and their product captures remain unchanged; the supplied founder photo stays in its original color.

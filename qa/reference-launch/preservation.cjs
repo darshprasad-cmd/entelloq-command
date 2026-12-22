@@ -33,6 +33,8 @@ const revisedCopy = {
   leadership: new Map([['He designs and engineers every Entelloq product end-to-end — the physics simulation engine, the market-practice environment and the biology atlas — as one connected platform rather than a collection of separate tools.',
     'He designs and engineers every Entelloq product end-to-end — the physics simulation engine and the biology atlas — as one connected platform rather than a collection of separate tools.']]),
   company: new Map([
+    ['EN — intelligent communication. TEL — expanding learning. LOQ — expanding options in trading, with quantitative precision. The name carries the mission: en-TELL-ock .',
+      'Entelloq brings intelligent communication, expanding learning and scientific exploration into one connected platform. Pronounced en-TELL-ock .'],
     ['The company’s first product opens to the public, free of charge.',null],
     ['Within weeks of launch, the platform serves 700+ registered learners.',null]
   ])
@@ -44,6 +46,14 @@ const videoResource={lbl:'IN THE LAB',t:'Step inside the dissection lab',
 const guideResource={lbl:'GUIDES',t:'Start with a guided walkthrough',
   p:'Find the hand-motion sandbox in Physics and the dissection lab in Biology, step by step.',link:'Explore the guides',anchor:'#tutorials'};
 const ceoURL='https://www.theceo.in/industry/education/entelloq-networks';
+revisedCopy.leadership.set('Darsh Prasad founded Entelloq Networks after observing, first in physics classrooms and later in financial markets, that the people who struggle to learn are rarely the least capable — more often, they are the ones who have quietly stopped believing they could understand . Existing platforms address isolated stages of learning; Entelloq is built for what happens between them.',
+  'Darsh Prasad founded Entelloq Networks after observing in physics classrooms that the people who struggle to learn are rarely the least capable — more often, they are the ones who have quietly stopped believing they could understand . Existing platforms address isolated stages of learning; Entelloq is built for what happens between them.');
+const classroomURL='https://southasianherald.com/the-ai-tutor-has-entered-the-classroom/';
+const classroomAction={title:'The AI Tutor Has Entered the Classroom',sub:'South Asian Herald · December 20, 2026',ext:classroomURL,
+  keywords:['ai tutor','classroom','december','clipping','newspaper','herald','south asian herald','press','latest coverage']};
+const classroomResource={lbl:'PRESS · 20 DECEMBER 2026',t:'The AI Tutor Has Entered the Classroom',
+  p:'Vivek Das discusses AI in education, including Entelloq’s simulations and virtual laboratories, and Darsh Prasad’s emphasis on independent thinking.',
+  link:'Read the article',ext:classroomURL};
 const ceoAction={title:'The CEO Magazine feature',sub:'Press · September 29, 2026',ext:ceoURL,
   keywords:['the ceo magazine','ceo magazine','theceo','press','article','news','feature','coverage']};
 const ceoResource={lbl:'PRESS · THE CEO MAGAZINE',
@@ -75,11 +85,13 @@ function expectedAssistant(intent) {
       r.html=r.html.replace('<b>Quant</b> is the most complete today.','Explore a simulation in Physics or a virtual lab in Biology.');
       r.acts=currentApps;break;
     case 'new':
-      r.html='The homepage now includes <b>recorded dissection clips</b> from Biology Entelloq\n      and refreshed previews of both apps. You can also explore the Physics and Biology guides.';break;
+      r.html='Read the new <b>South Asian Herald</b> classroom article and its December print clipping, alongside <b>The CEO Magazine</b> founder profile. You can also explore recorded lab clips and the Physics and Biology guides.';break;
+    case 'founder':r.html=r.html.replace(' — and he saw the same pattern again in financial markets.','.');break;
+    case 'name':r.html="It's <b>en-TELL-ock</b>. Entelloq brings intelligent communication, expanding learning and scientific exploration into one connected platform.";break;
     case 'press':
-      expected.keywords.push('the ceo magazine','ceo magazine','theceo');
-      r.html=r.html.replace('Two so far. ', '<b>The CEO Magazine</b> profiled Entelloq on 29 September 2026, covering its founder and interactive Physics and Biology experiences.\n      ');
-      r.acts.unshift({ext:ceoURL,label:'Read The CEO Magazine feature'});break;
+      expected.keywords.push('the ceo magazine','ceo magazine','theceo','ai tutor','classroom','clipping','newspaper');
+      r.html=r.html.replace('Two so far. ', 'The <b>South Asian Herald</b> article “The AI Tutor Has Entered the Classroom” by Vivek Das was published online on 20 December 2026, with a clipping in its 17–23 December print issue, page 10. It discusses independent thinking, Entelloq’s simulations and virtual laboratories.\n      <b>The CEO Magazine</b> profiled Entelloq on 29 September 2026, covering its founder and interactive Physics and Biology experiences.\n      ');
+      r.acts.unshift({ext:classroomURL,label:'Read the classroom article'},{anchor:'#press',label:'View the newspaper clipping'},{ext:ceoURL,label:'Read The CEO Magazine feature'});break;
   }
   return expected;
 }
@@ -128,7 +140,7 @@ function capture(html) {
   const companyBanner = sectionHTML(html, 'company').match(/<img\b[^>]*src="([^"]+)"/i);
   return {baselineCommit, sourceSha256:digest(html), sectionCopy, landmarkText,
     destinations, contractIds, founderPortraitSha256:digest(imageIdentity(portrait[1])),
-    companyBannerSha256:digest(imageIdentity(companyBanner[1])), data};
+    companyBannerSha256:companyBanner?digest(imageIdentity(companyBanner[1])):null, data};
 }
 if (process.argv.includes('--capture-baseline')) {
   assert.ok(!fs.existsSync(path.join(__dirname, 'baseline.contract.json')), 'Baseline already exists; do not silently regenerate it');
@@ -168,10 +180,10 @@ if (process.argv.includes('--capture-baseline')) {
     const {shotToken,...retained}=product;
     return {...retained,shot:'assets/previews/'+product.id+'-current.webp'};
   });
-  const expectedResources=[ceoResource,videoResource,...baseline.data.RESOURCES.filter(item=>
+  const expectedResources=[classroomResource,ceoResource,videoResource,...baseline.data.RESOURCES.filter(item=>
     item.t!=='Quant Entelloq passes 700 registered users'&&item.launch!=='quant').map(item=>
       item.launch==='biology'?{...item,lbl:'BIOLOGY'}:item),guideResource];
-  const expectedActions=[ceoAction,...baseline.data.ACTIONS.slice(0,2),videoAction,...baseline.data.ACTIONS.slice(2)];
+  const expectedActions=[classroomAction,ceoAction,...baseline.data.ACTIONS.slice(0,2),videoAction,...baseline.data.ACTIONS.slice(2)];
   for(const [key,expected] of Object.entries({PRODUCTS:expectedProducts,TOPICS:baseline.data.TOPICS.filter(topic=>topic[1]!=='quant'),
     ACTIONS:expectedActions,RESOURCES:expectedResources,PROOF:baseline.data.PROOF.filter(item=>item.launch!=='quant')})){
     check(()=>assert.deepEqual(current.data[key],expected,key+' differs beyond the approved roster/media refresh and press addition'));
@@ -206,7 +218,13 @@ if (process.argv.includes('--capture-baseline')) {
     check(()=>assert.ok(source&&fs.statSync(path.join(root,source)).size>1000,'Missing recorded video source'));
   }
   check(() => assert.equal(current.founderPortraitSha256, baseline.founderPortraitSha256, 'Founder portrait changed'));
-  check(() => assert.equal(current.companyBannerSha256, baseline.companyBannerSha256, 'Company name banner changed'));
+  // 22 December: retire the trading banner, preserving the founder's actual portrait.
+  check(() => assert.equal(current.companyBannerSha256,null,'Retired trading banner must not return'));
+  check(() => assert.ok(normalize(sectionHTML(html,'company')).includes('One ecosystem. Infinite learning.'),'Accessible learning brand replacement is missing'));
+  check(() => assert.doesNotMatch(html,/quant\.entelloq\.com|Quant Entelloq|options in trading|financial markets|company-banner\.jpg/i));
+  check(() => assert.ok(sectionHTML(html,'press').includes(classroomURL)&&sectionHTML(html,'press').includes(ceoURL),'Both verified publications must be reachable'));
+  check(() => assert.match(sectionHTML(html,'press'),/datetime="2026-12-20"/));
+  check(() => assert.match(sectionHTML(html,'press'),/datetime="2026-09-29"/));
   for (const token of ['data-open-switcher','data-open-palette',"localStorage.setItem('eq_theme'", "e.key === '/'", "e.key.toLowerCase() === 'k'", 'prefers-reduced-motion: reduce']) {
     check(() => assert.ok(html.includes(token), 'Missing interaction/motion hook: ' + token));
   }
@@ -215,5 +233,5 @@ if (process.argv.includes('--capture-baseline')) {
     check(() => new Function(match[2]));
   }
   if (failures.length) { console.error(failures.join('\n\n')); process.exitCode=1; }
-  else console.log('Preserved unaffected copy, founder/press/company data, links and controls against the immutable baseline. Approved refresh and press addition: 2 complete products, 11 topics, 6 actions, 7 newsroom items, 4 metrics, 17 assistant intents, 4 current WebP previews and 6 lazy video recordings.');
+  else console.log('Preserved unaffected content, founder portrait, scientific topics, controls and recordings. Verified 2 products, 11 topics, 7 actions, 8 newsroom items and the December press addition; retired trading copy/banner absent.');
 }

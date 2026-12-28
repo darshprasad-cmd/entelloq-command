@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Entelloq Networks — AI-powered learning and research ecosystems</title>
-<meta name="description" content="Entelloq Networks builds interactive physics and biology learning experiences. Featured in The CEO Magazine and South Asian Herald, and recognised by The Legal Lock.">
+<title>Physics simulations and biology labs | Entelloq Networks</title>
+<meta name="description" content="Explore physics and biology with interactive simulations and virtual labs. Test how light bends, inspect a plant cell or follow a guided experiment.">
 <meta property="og:title" content="Entelloq Networks">
 <meta property="og:description" content="Building AI-powered learning and research ecosystems — physics and biology, on one connected platform.">
 <meta property="og:type" content="website">
@@ -703,6 +703,261 @@ footer{
 <link rel="stylesheet" href="network.css">
 <link rel="stylesheet" href="launch-realism.css">
 <link rel="stylesheet" href="press.css">
+<style>
+.starter-guide {
+  --ray-bg:#0b1d2b; --ray-ink:#f6fbff; --ray-muted:#c4d9e8;
+  --ray-line:#39566d; --ray-accent:#a5d8ff; --ray-beam:#60e6c0;
+  padding:20px 22px 4px; border:1px solid var(--ray-line); border-radius:18px;
+  background:var(--ray-bg); color:var(--ray-ink); text-align:left; line-height:1.45;
+}
+[data-theme="light"] .starter-guide {
+  --ray-bg:#f3f9fe; --ray-ink:#10263a; --ray-muted:#304f67;
+  --ray-line:#adc5d7; --ray-accent:#07588b; --ray-beam:#00785d;
+}
+.starter-guide header, .starter-guide .ray-test { display:flex; align-items:center; gap:16px; }
+.starter-guide header { justify-content:space-between; gap:6px; }
+.starter-guide header svg { flex:none; color:var(--ray-accent); }
+.starter-guide small { display:block; font-size:11px; font-weight:600; letter-spacing:.15em; color:var(--ray-accent); }
+.starter-guide h2 { font-size:clamp(21px,2vw,26px); font-weight:500; line-height:1.2; letter-spacing:-.025em; margin-top:5px; }
+.starter-guide p { margin-top:12px; font-size:16px; }
+.starter-guide .ray-test { margin-block:16px; flex-wrap:wrap; gap:12px 18px; }
+.starter-guide .ray-test span { flex:1 1 180px; }
+.starter-guide .ray-test span, .starter-guide details p { color:var(--ray-muted); font-size:14px; }
+.starter-guide .try-model {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  padding:12px 20px; border-radius:30px; min-height:46px; font-weight:600; font-size:14px;
+  background:var(--ray-accent); color:var(--ray-bg);
+}
+.starter-guide details { border-top:1px solid var(--ray-line); }
+.starter-guide summary {
+  cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center;
+  min-height:48px; color:var(--ray-accent); font-size:14px; font-weight:500;
+}
+.starter-guide summary::-webkit-details-marker { display:none; }
+.starter-guide details[open] svg { transform:rotate(180deg); }
+.starter-guide details p { margin:10px 0 14px; }
+.starter-guide :is(a,summary) { scroll-margin-block:110px; }
+.cell-actions { display:grid; border-top:1px solid var(--ray-line); }
+.cell-actions details { grid-area:1 / 1; border:0; }
+.cell-actions summary { margin-inline-end:8.4em; gap:4px; justify-content:flex-start; }
+.try-microscope {
+  grid-area:1 / 1; align-self:start; justify-self:end; z-index:1; display:inline-flex;
+  align-items:center; gap:6px; min-height:48px; color:var(--ray-accent); font-size:14px;
+  font-weight:500; text-decoration:underline; text-underline-offset:3px;
+}
+.starter-guide :is(a,summary):hover { text-decoration:underline; text-underline-offset:3px; }
+.starter-guide :is(a,summary):focus-visible { outline:3px solid var(--ray-accent); outline-offset:3px; }
+@media (min-width:1001px) {
+  .launch-main { row-gap:22px; }
+  .launch-mission { margin-top:58px; }
+}
+@media (max-width:600px) {
+  .world-cards {
+    grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;
+    padding:0; margin:6px 0 0; overflow:visible; scroll-snap-type:none;
+  }
+  .world-cards .world-card {
+    display:flex; flex-direction:column; gap:12px; height:auto; padding:clamp(11px,3.5vw,18px);
+    scroll-margin-block:96px;
+  }
+  .world-card .world-number { top:14px; left:14px; font-size:12px; color:#ecf6ff; text-shadow:0 1px 4px #000; }
+  .world-card .world-arrow { top:10px; right:10px; width:30px; height:30px; }
+  .world-arrow svg { width:18px; height:18px; }
+  .world-card .world-preview { position:static; width:100%; max-width:190px; align-self:center; margin-top:46px; }
+  .world-card .world-copy { position:static; }
+  .world-card h2 { font-size:clamp(18px,5.1vw,23px); }
+  .world-card .world-copy p { margin-top:6px; font-size:clamp(12px,3vw,14px); line-height:1.4; text-wrap:balance; }
+  .world-line { margin-top:10px; }
+  .world-cards .world-dissection {
+    grid-column:1/-1; display:grid; grid-template-columns:clamp(70px,20vw,94px) 1fr auto;
+    align-items:center; gap:10px; padding:10px; background:#06191e;
+  }
+  .world-dissection .hero-dissection-video { position:static; width:100%; height:auto; aspect-ratio:4/5; z-index:auto; border-radius:9px; }
+  .world-dissection .world-number { padding:1px 5px; border-radius:4px; background:#031318dd; }
+  .world-dissection .hero-video-toggle { position:static; grid-column:3; grid-row:1; max-width:74px; padding:8px; overflow-wrap:anywhere; }
+  .world-dissection .world-copy { grid-column:2; grid-row:1; }
+  .world-dissection .world-copy h2 { font-size:17px; }
+  .world-dissection .world-copy p { margin-top:3px; }
+  .world-dissection .world-copy .world-lab-link {
+    display:inline-flex; min-height:44px; gap:4px; align-items:center; margin:0;
+    padding:0; border:0; text-decoration:underline; text-underline-offset:4px;
+  }
+  .starter-guide { padding:18px 17px 4px; }
+  .starter-guide .try-model { width:100%; }
+  .starter-guide .ray-test span { flex-basis:100%; }
+  .starter-guide header svg { width:52px; }
+}
+.starter-pair {
+  grid-column:1/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,1.6vw,26px); align-items:start;
+}
+.cell-guide {
+  --ray-bg:#0b231d; --ray-ink:#f4fffa; --ray-muted:#c4e2d4;
+  --ray-line:#356453; --ray-accent:#95ebbc; --ray-beam:#d8f98c;
+}
+[data-theme="light"] .cell-guide {
+  --ray-bg:#effbf4; --ray-ink:#0b2d20; --ray-muted:#295341;
+  --ray-line:#96c3a9; --ray-accent:#095e3d; --ray-beam:#557b0b;
+}
+@supports (grid-template-rows:subgrid) {
+  @media(min-width:951px) {
+    .starter-pair { align-items:stretch; row-gap:0; }
+    .starter-guide { display:grid; grid-row:span 4; grid-template-rows:subgrid; grid-template-columns:minmax(0,1fr); }
+    .starter-guide .ray-test { display:grid; grid-template-columns:minmax(0,1fr) 184px; }
+  }
+  @media(min-width:951px) and (max-width:1120px) {
+    .starter-guide .ray-test { grid-template-columns:minmax(0,1fr); grid-template-rows:1fr auto; }
+  }
+}
+@media(max-width:950px) { .starter-pair { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:600px) { .starter-pair { margin-top:-16px; } }
+.activity-links { display:none; }
+/* Keep the subject choices first on smaller screens. */
+.mobile-intro, .launch-tools { display:none; }
+@media (max-width:1000px) {
+  .hero.launch-scene { padding-top:112px; }
+  .launch-main { gap:26px; }
+  .launch-copy .network-eyebrow, .launch-copy .wide-intro { display:none; }
+  .launch-copy .mobile-intro { display:inline; }
+  .launch-copy h1 { font-size:clamp(34px,9vw,54px); line-height:1.1; }
+  .hero .launch-copy .sub { margin-top:10px; font-size:17px; line-height:1.45; }
+  .earth-scene { max-height:920px; }
+  .earth-scene .earth-shade { background:linear-gradient(#02070930,#02070905 35%,#020709 95%); }
+  .world-cards { margin-top:0; }
+  .launch-tools:not(:empty) {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
+    padding-block:16px; border-block:1px solid #afcce22b;
+  }
+  .launch-tools .hero-cta { display:contents; }
+  .launch-tools .hero-cta :is(svg,.play-circle,small) { display:none; }
+  .launch-tools .hero-cta a, .launch-tools :is(#eqx-fab,#ag-fab) {
+    position:static; display:flex; justify-content:center; align-items:center; gap:7px;
+    width:100%; height:auto; min-height:44px; padding:7px 4px; margin:0;
+    background:transparent; border:0; color:#e1edf6; box-shadow:none;
+    font:500 14px/1.3 var(--sans); letter-spacing:normal; white-space:normal;
+    text-align:center; border-radius:8px; scroll-margin-top:110px;
+  }
+  .launch-tools .hero-cta a, .launch-tools .hero-cta .btn.primary {
+    background:none; color:#a7d6ff; text-decoration:underline; text-underline-offset:5px;
+    padding:6px 2px; font-size:14px; white-space:normal;
+  }
+  .launch-tools :is(#eqx-fab,#ag-fab) { background:#10232e; }
+  .launch-tools :is(img,svg) { width:20px; height:20px; }
+  .launch-tools #eqx-fab .mobile-intro { display:inline; }
+  .launch-tools #eqx-fab .wide-intro { display:none; }
+  .world-dissection .world-copy .world-lab-link { min-height:44px; }
+  .launch-tools :is(a,button):focus-visible { outline:2px solid #a8daff; outline-offset:2px; }
+  .launch-mission { margin-top:36px; }
+}
+@media (max-width:600px) {
+  .hero.launch-scene { padding-top:94px; }
+  .launch-main { gap:21px; }
+  .hero .launch-copy .sub { font-size:16px; max-width:32ch; }
+  .earth-scene { max-height:700px; }
+  .world-cards .world-card:not(.world-dissection) {
+    justify-content:flex-end; min-height:clamp(150px,44vw,212px); padding-bottom:14px;
+  }
+  .world-cards .world-card :is(.world-number,.world-preview,.wide-intro) { display:none; }
+  .world-cards .world-card:not(.world-dissection)::after {
+    background:linear-gradient(180deg,#02080d08 25%,#01070ab8 61%,#01070af9);
+  }
+  .world-cards .world-arrow { background:#081116bf; }
+  .world-cards .world-copy h2 { font-size:clamp(21px,5.8vw,26px); }
+  .world-cards .world-dissection h2 { font-size:17px; text-wrap:balance; }
+  .world-cards .world-copy p { display:none; }
+  .activity-links:not(:empty) {
+    display:block; grid-column:1 / -1; padding:0 14px; border:1px solid #354653; border-radius:16px;
+    color:#f6faff; background:#08141df7;
+  }
+  .activity-links a {
+    display:grid; grid-template-columns:24px 1fr auto auto; gap:10px; align-items:center;
+    min-height:51px; padding:7px 0; font-size:15px; font-weight:500; line-height:1.35;
+    scroll-margin-block:92px;
+  }
+  .activity-links a + a { border-top:1px solid #263742; }
+  .activity-links svg { width:24px; height:auto; color:#96e9c7; --ray-beam:currentColor; --ray-ink:currentColor; }
+  .activity-links a:first-child svg { color:#9fceff; }
+  .activity-links a:last-child svg { width:19px; justify-self:center; }
+  .activity-links small { font-size:12px; font-weight:400; color:#bbcad5; }
+  .activity-links span { color:#c2d4e4; font-size:18px; }
+  .activity-links a:hover { text-decoration:underline; text-underline-offset:3px; }
+  .activity-links a:focus-visible { outline:2px solid #9fceff; outline-offset:1px; border-radius:6px; }
+  .world-cards .world-dissection .world-copy a { min-height:44px; }
+  .starter-pair { margin-top:10px; gap:16px; }
+  .starter-guide { border-radius:15px; }
+  .starter-guide p { line-height:1.45; }
+  .launch-tools .hero-cta a, .launch-tools .hero-cta .btn.primary, .launch-tools :is(#eqx-fab,#ag-fab) { font-size:13px; }
+  .nav .icon-btn { width:40px; }
+  .nav .launch-btn { min-height:44px; }
+}
+/* Direct links to the two activities already featured on this page. */
+#veil .pal-in { padding:8px 12px 8px 19px; gap:12px; }
+#veil .pal-in input { min-width:0; height:44px; padding:0; font-size:16px; }
+#veil .pal-in input:focus { outline:0; }
+#veil .pal-in:focus-within { box-shadow:inset 0 -2px var(--steel); }
+#veil .pal-close {
+  display:grid; place-items:center; width:44px; height:44px; border-radius:50%;
+  flex:none; color:var(--text);
+}
+#veil .pal-close:hover { background:var(--panel-2); }
+#veil .pal-close:focus-visible { outline:2px solid currentColor; outline-offset:-3px; }
+#veil .pal-in svg { stroke:currentColor; }
+#veil :is(.pal-group,.pal-empty,.go,.tx span,.pal-foot) { color:var(--muted); }
+#veil .pal-in input::placeholder { color:var(--muted); opacity:1; }
+#veil .pal-group { font-size:11px; letter-spacing:.15em; }
+#veil .pal-item .tx span { font-size:13px; }
+#veil .pal-item .ic { overflow:hidden; }
+#veil [data-activity] .ic {
+  --ray-ink:currentColor; --ray-beam:currentColor;
+  width:40px; height:40px; color:var(--activity-color); background:var(--activity-bg);
+  border-color:transparent; border-radius:12px;
+}
+#veil [data-activity="refraction"] { --activity-color:#165a97; --activity-bg:#dceefe; }
+#veil :is([data-activity="cell"],[data-activity="microscopy"]) { --activity-color:#08603f; --activity-bg:#d8f6e5; }
+[data-theme="dark"] #veil [data-activity="refraction"] { --activity-color:#a3d9ff; --activity-bg:#15334f; }
+[data-theme="dark"] #veil :is([data-activity="cell"],[data-activity="microscopy"]) { --activity-color:#92efbf; --activity-bg:#103c30; }
+#veil [data-activity] .ic svg { width:30px; height:auto; color:inherit; }
+#veil [data-activity="microscopy"] .ic svg { width:23px; }
+#veil [data-activity] .go { opacity:1; font:20px/1 var(--sans); color:var(--activity-color); }
+#veil .pal-list { overscroll-behavior:contain; }
+#veil .pal-item.sel { background:color-mix(in srgb,var(--steel) 14%,transparent); }
+#veil .pal-item.sel { box-shadow:inset 3px 0 currentColor; }
+@media(max-width:600px),(max-height:600px) {
+  #veil { padding:clamp(12px,6dvh,54px) 12px 12px; }
+  #veil .sheet { display:flex; flex-direction:column; max-height:84dvh; }
+  #veil .pal-in { padding:6px 6px 6px 16px; gap:10px; }
+  #veil .pal-list { max-height:min(54dvh,460px); padding:6px; }
+  #veil .pal-item { min-height:56px; padding:10px; gap:12px; }
+  #veil .pal-item .tx b { font-size:16px; line-height:1.4; }
+  #veil .pal-item .tx span { line-height:1.5; margin-top:2px; }
+  #veil .pal-foot, #veil .pal-item:not([data-activity]) .go { display:none; }
+  #veil .pal-group { padding:15px 10px 5px; }
+}
+#veil .pal-item[data-activity] .tx :is(b,span) { white-space:normal; overflow-wrap:anywhere; }
+#veil .pal-item[data-activity] .tx b { line-height:1.28; }
+#veil .pal-item[data-activity] .tx span { margin-top:4px; text-wrap:balance; }
+#veil .pal-empty { padding:16px 10px 6px; }
+#pal-recover:not([hidden]) ~ .pal-foot { display:none; }
+#pal-recover:not([hidden]) { display:flex; gap:8px; justify-content:center; padding:4px 14px 18px; }
+#pal-recover a {
+  display:inline-flex; align-items:center; gap:6px; justify-content:center; text-align:center;
+  border:1px solid var(--hair); border-radius:11px; color:var(--text);
+  background:var(--panel-2); padding:8px 13px; min-height:46px; font-size:14px; font-weight:500;
+}
+#pal-recover a:hover { text-decoration:underline; text-underline-offset:3px; }
+#pal-recover a:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+@media (max-width:600px), (max-height:600px), (pointer:coarse) {
+  #veil {
+    --usable-height:var(--visible-height,100dvh);
+    --room:clamp(8px,calc(var(--usable-height) * .055),54px);
+    padding-top:calc(var(--keyboard-top,0px) + var(--room));
+  }
+  #veil .sheet { display:flex; flex-direction:column; max-height:calc(var(--usable-height) - var(--room) - 12px); }
+  #veil .pal-list { min-height:0; }
+  #veil .pal-foot { display:none; }
+  #pal-recover a { flex:1 1 0; padding-inline:5px; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#products">Skip to products</a>
@@ -747,8 +1002,8 @@ footer{
       <div class="launch-main">
         <div class="launch-copy">
           <p class="network-eyebrow">ENTELLOQ NETWORKS</p>
-          <h1 id="launch-title">Understand<br>A More Complex<br><em>World.</em></h1>
-          <p class="sub">Entelloq Networks builds AI-native learning experiences that make the world's most complex subjects intuitive, interactive, and real — starting with physics and biology.</p>
+          <h1 id="launch-title"><span class="wide-intro">Understand<br>A More Complex<br><em>World.</em></span><span class="mobile-intro">Explore <em>science.</em></span></h1>
+          <p class="sub"><span class="wide-intro">Entelloq Networks builds AI-native learning experiences that make the world's most complex subjects intuitive, interactive, and real — starting with physics and biology.</span><span class="mobile-intro">Choose a subject or try an activity.</span></p>
           <div class="hero-cta"><a class="btn primary" href="#products">Explore Our Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="watch-guide" href="#tutorials"><span class="play-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span>Explore the Guides<small>Two guided walkthroughs</small></span></a></div>
         </div>
         <div class="world-cards" aria-label="Explore Physics, Biology and the dissection lab">
@@ -756,21 +1011,84 @@ footer{
           <img class="world-image" src="assets/launch/physics-black-hole.webp" srcset="assets/launch/physics-black-hole-small.webp 540w, assets/launch/physics-black-hole.webp 1024w" sizes="(max-width:600px) 76vw, (max-width:1000px) 29vw, 18vw" alt="" width="1024" height="1536" fetchpriority="high">
           <span class="world-number">01</span><span class="world-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <img class="world-preview" src="assets/previews/physics-launch.webp" alt="Current Physics Entelloq start screen" width="1600" height="1000" decoding="async">
-          <div class="world-copy"><h2>Physics<br>Entelloq</h2><p>See. Simulate. Understand.</p><span class="world-line" aria-hidden="true"></span></div>
+          <div class="world-copy"><h2>Physics<span class="wide-intro"><br>Entelloq</span></h2><p>See. Simulate. Understand.</p><span class="world-line" aria-hidden="true"></span></div>
         </a>
         <a class="world-card world-biology" href="https://biology.entelloq.com" aria-label="Open Biology Entelloq">
           <img class="world-image" src="assets/launch/biology-dna.webp" srcset="assets/launch/biology-dna-small.webp 540w, assets/launch/biology-dna.webp 1024w" sizes="(max-width:600px) 76vw, (max-width:1000px) 29vw, 18vw" alt="" width="1024" height="1536" fetchpriority="high">
           <span class="world-number">02</span><span class="world-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <img class="world-preview" src="assets/previews/biology-launch.webp" alt="Current Biology Entelloq start screen" width="1600" height="1000" decoding="async">
-          <div class="world-copy"><h2>Biology<br>Entelloq</h2><p>Explore Life, Layer by Layer.</p><span class="world-line" aria-hidden="true"></span></div>
+          <div class="world-copy"><h2>Biology<span class="wide-intro"><br>Entelloq</span></h2><p>Explore Life, Layer by Layer.</p><span class="world-line" aria-hidden="true"></span></div>
         </a>
+        <nav class="activity-links" aria-label="Quick activities"></nav>
         <article class="world-card world-dissection" aria-label="Recorded dissection preview">
           <video class="world-image hero-dissection-video" muted loop playsinline preload="none" width="720" height="900" poster="assets/dissection/dissection-hero.webp" data-src="assets/dissection/dissection-hero.mp4" aria-label="Recorded virtual frog dissection"></video>
           <span class="world-number">03</span>
           <button class="hero-video-toggle" type="button" aria-label="Play dissection preview" aria-pressed="false"><span aria-hidden="true">▶</span><span>Play preview</span></button>
-          <div class="world-copy"><h2>Inside<br>the lab</h2><p>Life, layer by layer.</p><a class="world-lab-link" href="#dissection">Watch the lab <span aria-hidden="true">↗</span></a></div>
+          <div class="world-copy"><h2>Inside<span class="wide-intro"><br></span> the lab</h2><p>Life, layer by layer.</p><a class="world-lab-link" href="#dissection">Watch the lab <span aria-hidden="true">↗</span></a></div>
         </article>
         </div>
+        <div class="starter-pair">
+          <section class="starter-guide ray-guide" aria-labelledby="ray-title">
+            <header>
+              <div><small>PHYSICS · OPTICS</small><h2 id="ray-title">Can light get trapped?</h2></div>
+              <svg width="76" height="52" viewBox="0 0 72 52" fill="none" aria-hidden="true">
+                <path d="M0 26H72V10Q72 2 64 2H8Q0 2 0 10Z" fill="currentColor" fill-opacity=".14"/>
+                <path d="M0 26H72" stroke="currentColor"/>
+                <path d="M30 2V50" stroke="currentColor" stroke-dasharray="2 3"/>
+                <path d="M11.354 4.55L30 26L48.646 4.55" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M30 26L68 32.861" stroke="var(--ray-beam)" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="30" cy="26" r="3" fill="var(--ray-ink)"/>
+              </svg>
+            </header>
+            <p>Can light pass from glass into air at a 42° angle of incidence?</p>
+            <div class="ray-test">
+              <span id="ray-steps">Set the refractive index to 1.50. Try 41° and 42° from the dashed normal.</span>
+              <a class="try-model try-refraction" aria-describedby="ray-steps" href="https://physics.entelloq.com/?excellence=1&amp;challenge=refraction#science:sim:refraction">
+                Try bending light
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+            <details>
+              <summary>What to look for<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary>
+              <p>The model sets air’s index to 1.00, giving a critical angle of about 41.81°. At 41°, some light refracts into air and some reflects. At 42°, total internal reflection keeps the ray in the glass.</p>
+            </details>
+          </section>
+          <section class="starter-guide cell-guide" aria-labelledby="cell-title">
+            <header>
+              <div><small>BIOLOGY · CELLS</small><h2 id="cell-title">What captures light?</h2></div>
+              <svg width="76" height="52" viewBox="0 0 76 52" fill="none" aria-hidden="true">
+                <g transform="rotate(-8 38 26)">
+                  <rect x="9" y="7" width="60" height="38" rx="12" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity=".09"/>
+                  <rect x="13" y="11" width="52" height="30" rx="9" stroke="currentColor" stroke-opacity=".41"/>
+                  <path d="M32 15Q25 15 25 22V30Q25 37 34 37H45Q54 37 54 29V21Q54 15 46 15Z" fill="currentColor" fill-opacity=".18"/>
+                  <circle cx="20" cy="27" r="4" fill="currentColor"/><circle cx="19" cy="26" r="1.5" fill="var(--ray-bg)"/>
+                  <path d="M20 17l6-1m16 24h6M60 21l-1 7M21 35l6 2" stroke="var(--ray-beam)" stroke-width="4" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </header>
+            <p>In this green leaf cell, does the same part capture light energy and store water?</p>
+            <div class="ray-test">
+              <span id="cell-steps">Choose Chloroplasts below the plant cell diagram.</span>
+              <a class="try-model try-cell" aria-describedby="cell-steps" href="https://biology.entelloq.com/?excellence=1#learn/topic/cell-structure/visual">
+                Explore a cell
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+            <div class="cell-actions">
+              <details>
+                <summary>Compare parts<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary>
+                <p>Chlorophyll in chloroplasts absorbs light. Select Central vacuole to find the main water store. This diagram is not to scale.</p>
+              </details>
+              <a class="try-microscope" href="https://biology.entelloq.com/microscopy.html" aria-label="Microscope images of real cells">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+                  <path d="M3 21h18M5 17h8M8 17v4M14 21a7 7 0 0 0 3-13.3M12 4l5 2-3 8-5-2zM14 2l3 1M10 14l2 .8"/>
+                </svg>
+                Microscope
+              </a>
+            </div>
+          </section>
+        </div>
+        <nav class="launch-tools" aria-label="More ways to explore"></nav>
       </div>
       <div class="launch-mission">
         <div><span class="mission-eyebrow">Built for a more curious tomorrow</span><h2>Better Learning<br>Builds a Brighter Tomorrow.</h2></div>
@@ -1121,13 +1439,16 @@ footer{
   <div class="sheet">
     <div class="pal-in">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2" stroke-linecap="round"/></svg>
-      <input id="pal-input" type="text" placeholder="Search products, topics, or company information"
+      <input id="pal-input" type="text" placeholder="Search a topic or question" enterkeyhint="go"
              autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true"
              aria-controls="pal-list" aria-autocomplete="list" aria-label="Search Entelloq">
-      <kbd>esc</kbd>
+      <button class="pal-close" type="button" aria-label="Close search">
+        <svg viewBox="0 0 20 20" fill="none" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4"/></svg>
+      </button>
     </div>
     <div class="pal-list" id="pal-list" role="listbox" aria-label="Search results"></div>
-    <p id="pal-count" class="sr-only">0 results</p>
+    <div id="pal-recover" hidden role="group" aria-label="Open a suggested activity"></div>
+    <p id="pal-count" class="sr-only" role="status" aria-atomic="true">0 results</p>
     <div class="pal-foot">
       <span><b>↑↓</b> navigate</span>
       <span><b>↵</b> open</span>
@@ -1530,22 +1851,114 @@ function buildResults(q){
   return scored.slice(0, 9).map(x => x.r);
 }
 
+// Use the existing cards as the source of both the destination and the illustration.
+const activities = [
+  {id:'refraction', selector:'.try-refraction', title:'Why does light bend?', sub:'Physics · Refraction', action:'Bend light',
+   words:'refraction refracts refracted refracting optics bends bending light rays glass reflection reflects reflected angle prism snell index'},
+  {id:'cell', selector:'.try-cell', title:'What do cells share?', sub:'Biology · Plant and animal cells', action:'Compare cells',
+   words:'plants animals cells structure chloroplasts vacuoles organelles nucleus membrane mitochondria ribosomes cytoskeleton nucleolus lysosomes'},
+  {id:'microscopy', selector:'.try-microscope', title:'See real cells', sub:'Biology · Fluorescence microscopy',
+   words:'microscopes microscopy fluorescence fluorescent real actual cells3d'}
+].map(item => {
+  const link = document.querySelector(item.selector);
+  const icon = item.id === 'microscopy' ? link?.querySelector('svg') : link?.closest('.starter-guide')?.querySelector('header svg');
+  if (!link || !icon) return null;
+  return {kind:'Activities', title:item.title, sub:item.sub, activity:item.id, action:item.action,
+    link, icon:icon.outerHTML, words:item.words.split(' ')};
+}).filter(Boolean);
+// The mobile shortcuts and search use the same routes as the full activities below.
+const quickActivities = $('.activity-links');
+const formats = {refraction:'Simulation', cell:'Model', microscopy:'Microscope'};
+for (const item of activities) {
+  const a = document.createElement('a');
+  a.href = item.link.getAttribute('href');
+  a.dataset.quick = item.activity;
+  const label = item.activity === 'cell' ? 'Explore a cell' : item.action || item.title;
+  a.innerHTML = item.icon + label + '<small>' + formats[item.activity] +
+    '</small><span aria-hidden="true">→</span>';
+  quickActivities.append(a);
+}
+const shortcuts = activities.filter(item => item.action);
+const recovery = $('#pal-recover');
+for (const item of shortcuts) {
+  const a = document.createElement('a');
+  a.href = item.link.href;
+  a.textContent = item.action;
+  recovery.append(a);
+}
+// Limit spelling tolerance to one edit in a longer science term.
+function nearScienceTerm(term, word){
+  if (term.length < 6 || word.length < 7 || Math.abs(term.length - word.length) > 1) return false;
+  let at = 0;
+  while (at < term.length && term[at] === word[at]) at++;
+  if (term.length !== word.length) {
+    const [longer,shorter] = term.length > word.length ? [term,word] : [word,term];
+    return longer.slice(at+1) === shorter.slice(at);
+  }
+  if (term.slice(at+1) === word.slice(at+1)) return true;
+  return term[at] === word[at+1] && term[at+1] === word[at] && term.slice(at+2) === word.slice(at+2);
+}
+const questionWords = new Set(('how why where when what which who does do can could would will should is are was were be '+
+  'a the an to of and with between from as at on in into through out if for there that this these those their '+
+  'show explain explore try me please help i you it find learn about see happens activity experiment simulation model').split(' '));
+function paletteResults(raw){
+  const regular = buildResults(raw);
+  const q = raw.trim().toLowerCase();
+  if (!q) return [...shortcuts, ...regular.filter(r => r.kind === 'Products')];
+  if (['activity','activities','experiments'].includes(q)) return [...activities, ...regular];
+  const topic = q.replace(/\b(?:side[ -]views?|optical sections?|cross[ -]sections?|(?:xz|yz) (?:views?|planes?)|slices? through (?:the )?cells?)\b/g, 'microscopy');
+  const terms = (topic.match(/[a-z0-9]+/g) || []).filter(t => !questionWords.has(t));
+  if (!terms.length || terms.length > 12) return regular;
+  const direct = [];
+  for (const item of activities) {
+    const cell = item.activity === 'cell';
+    const microscopy = item.activity === 'microscopy';
+    const modifiers = microscopy
+      ? ['biology','view','under','using','look','like','cell','cells','slice','slices','depth','section','images','image','photos','photo','pictures','picture','stains','optical','sections','membranes','nuclei']
+      : cell
+      ? ['biology','share','shared','common','same','alike','similar','similarities','both','different','differ','difference','differences','compare','comparing','central','wall','have','look','like','inside']
+      : ['physics','change','changes','direction','travel','travels','air','surface','internal','total','passes','passing','degrees'];
+    const termsToMatch = terms.filter(t => !modifiers.includes(t));
+    if (!termsToMatch.length) continue;
+    const match = t => {
+      if (microscopy && (t.length < 3 || (t.startsWith('cel') && t !== 'cells3d'))) return false;
+      return t.length >= 2 && item.words.some(w => w.startsWith(t) || nearScienceTerm(t,w));
+    };
+    if (!termsToMatch.every(match)) continue;
+    let title = item.title, sub = item.sub;
+    if (cell) {
+      if (terms.some(t => t.startsWith('differ'))) title = 'How do cells differ?';
+      if (terms.some(t => t.startsWith('membran'))) title = 'Where is the membrane?';
+      if (terms.some(t => t.startsWith('chlorop'))) title = 'Find the chloroplasts';
+      if (terms.some(t => t.startsWith('vacuol'))) title = 'Find the central vacuole';
+    }
+    if (!microscopy && q.length >= 5) sub = cell ? 'Biology · Compare both cells.' : 'Physics · Try 41°, then 42°.';
+    direct.push({...item, title, sub});
+  }
+  return [...direct, ...regular].slice(0,9);
+}
+
 function renderResults(){
+  recovery.hidden = !!results.length || !shortcuts.length;
+  list.setAttribute('aria-hidden', String(!results.length));
+  input.setAttribute('aria-expanded', String(!!results.length));
   if (!results.length){
-    list.innerHTML = `<div class="pal-empty">No matches — try “options”, “Newton”, “genome” or “press”.</div>`;
+    input.removeAttribute('aria-activedescendant');
+    $('#pal-count').textContent = 'No results. Try a suggested activity.';
+    list.innerHTML = '<div class="pal-empty" role="presentation">No matches. Try an activity instead.</div>';
     return;
   }
   let html = '', lastKind = '';
   results.forEach((r, i) => {
     if (r.kind !== lastKind){ html += `<div class="pal-group">${r.kind}</div>`; lastKind = r.kind; }
-    const accent = r.p ? r.p.accent : r.a.accent;
-    const icon = r.p ? LOGO(r.p, 32) : ICONS[r.a.icon];
+    const accent = r.activity ? 'var(--steel)' : r.p ? r.p.accent : r.a.accent;
+    const icon = r.activity ? r.icon : r.p ? LOGO(r.p, 32) : ICONS[r.a.icon];
     html += `
     <div class="pal-item ${i===sel?'sel':''}" data-i="${i}" style="--pi-c:${accent}"
-         role="option" id="pal-opt-${i}" aria-selected="${i===sel}">
-      <span class="ic">${icon}</span>
+         role="option" ${r.activity ? `data-activity="${r.activity}"` : ''} id="pal-opt-${i}" aria-selected="${i===sel}">
+      <span class="ic" aria-hidden="true">${icon}</span>
       <span class="tx"><b>${r.title}</b><span>${r.sub}</span></span>
-      <span class="go">↵ open</span>
+      <span class="go" aria-hidden="true">${r.activity ? '→' : '↵ open'}</span>
     </div>`;
   });
   list.innerHTML = html;
@@ -1557,25 +1970,49 @@ function renderResults(){
 
 function goResult(r){
   closePalette();
+  if (r.activity) return location.assign(r.link.href);
   if (r.p) return launch(r.p.id);
   if (r.a.ext) return window.open(r.a.ext, '_blank', 'noopener');
   if (r.a.anchor) document.querySelector(r.a.anchor)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
 }
 
-function openPalette(prefill){
+let paletteOpener, paletteFocus;
+function sizeSearchSheet(){
+  const view = window.visualViewport;
+  if (!view) return;
+  veil.style.setProperty('--visible-height', view.height + 'px');
+  veil.style.setProperty('--keyboard-top', view.offsetTop + 'px');
+}
+function openPalette(prefill, opener){
   closeSwitcher(); setDrop(false);
+  paletteOpener = opener || document.activeElement;
+  sizeSearchSheet();
+  window.visualViewport?.addEventListener('resize', sizeSearchSheet);
+  window.visualViewport?.addEventListener('scroll', sizeSearchSheet);
   veil.classList.add('open');
   veil.setAttribute('aria-hidden','false');
   input.value = prefill || ''; sel = 0;
-  results = buildResults(input.value);
+  results = paletteResults(input.value);
   renderResults();
-  setTimeout(() => input.focus(), 30);
+  clearTimeout(paletteFocus);
+  paletteFocus = setTimeout(() => input.focus({preventScroll:true}), 30);
 }
-function closePalette(){ veil.classList.remove('open'); veil.setAttribute('aria-hidden','true'); input.blur(); }
+function closePalette(){
+  if (!veil.classList.contains('open')) return;
+  clearTimeout(paletteFocus);
+  window.visualViewport?.removeEventListener('resize', sizeSearchSheet);
+  window.visualViewport?.removeEventListener('scroll', sizeSearchSheet);
+  veil.classList.remove('open');
+  if (paletteOpener?.isConnected && paletteOpener !== document.body) paletteOpener.focus({preventScroll:true});
+  if (veil.contains(document.activeElement)) document.activeElement.blur();
+  veil.setAttribute('aria-hidden','true');
+}
+veil.querySelector('.pal-close').addEventListener('click', closePalette);
+recovery.addEventListener('click', e => { if (e.target.closest('a')) closePalette(); });
 
-$$('[data-open-palette]').forEach(b => b.addEventListener('click', () => openPalette()));
+$$('[data-open-palette]').forEach(b => b.addEventListener('click', () => openPalette('', b)));
 veil.addEventListener('mousedown', e => { if (e.target === veil) closePalette(); });
-input.addEventListener('input', () => { sel = 0; results = buildResults(input.value); renderResults(); });
+input.addEventListener('input', () => { sel = 0; results = paletteResults(input.value); renderResults(); });
 list.addEventListener('click', e => {
   const it = e.target.closest('.pal-item');
   if (it) goResult(results[+it.dataset.i]);
@@ -1590,6 +2027,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape'){ setDrop(false); if (switcher.classList.contains('open')){ closeSwitcher(); return; } }
   if (!veil.classList.contains('open')) return;
   if (e.key === 'Escape') closePalette();
+  else if (e.target !== input || e.isComposing || !results.length) return;
   else if (e.key === 'ArrowDown'){ e.preventDefault(); sel = Math.min(sel+1, results.length-1); renderResults(); }
   else if (e.key === 'ArrowUp'){ e.preventDefault(); sel = Math.max(sel-1, 0); renderResults(); }
   else if (e.key === 'Enter' && results[sel]) goResult(results[sel]);
@@ -2011,7 +2449,7 @@ agPanel.addEventListener('keydown', e => {
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
     <circle cx="12" cy="12" r="9" opacity=".5"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/>
     <circle cx="12" cy="3" r="1.5" fill="currentColor" stroke="none"/><circle cx="20" cy="17" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="17" r="1.5" fill="currentColor" stroke="none"/>
-  </svg>Entelloq
+  </svg><span class="wide-intro">Entelloq</span><span class="mobile-intro">Switch app</span>
 </button>
 
 <div class="eqx-panel" id="eqx-panel" role="dialog" aria-label="Entelloq ecosystem" tabindex="-1">
@@ -2087,6 +2525,29 @@ agPanel.addEventListener('keydown', e => {
 </script>
 
 <!-- ENTELLOQ-ECOSYSTEM-SWITCHER:END -->
+<script>
+// Move the existing controls in DOM order, preserving their handlers and keyboard behavior.
+(() => {
+  const small = matchMedia('(max-width:1000px)');
+  const tools = document.querySelector('.launch-tools');
+  const items = ['.hero-cta','#eqx-fab','#ag-fab'].map(selector => {
+    const node = document.querySelector(selector);
+    const slot = document.createComment(selector);
+    node.before(slot);
+    return {node,slot};
+  });
+  function arrange() {
+    const active = document.activeElement;
+    for (const {node,slot} of items) {
+      if (small.matches) tools.append(node);
+      else slot.after(node);
+    }
+    if (items.some(({node}) => node.contains(active))) active.focus({preventScroll:true});
+  }
+  arrange();
+  small.addEventListener('change', arrange);
+})();
+</script>
 <script src="launch-motion.js" defer></script>
 <script src="dissection-media.js" defer></script>
 </body>

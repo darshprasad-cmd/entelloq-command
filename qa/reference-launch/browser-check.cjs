@@ -313,6 +313,41 @@ async function clickEscape(opener,panel,cls='open') {
     await page.locator('.hero-video-toggle').click();
     await page.waitForFunction(()=>document.querySelector('.hero-dissection-video').paused);
   });
+  for (const width of [390, 1440]) await check('Human Dissection announcement and opt-in trailer '+width,async()=>{
+    await page.setViewportSize({width,height:844});
+    await load();
+    const watch=page.locator('#watch-human');
+    await page.locator('.updates-nav:visible').click();
+    await page.waitForURL('**/#updates');
+    assert.equal(await page.locator('#human-film').getAttribute('src'),null);
+    for (const selector of ['#updates .enter-lab','#human-preview .enter-lab']) {
+      assert.equal(await page.locator(selector).getAttribute('href'),'https://biology.entelloq.com/dissection/');
+    }
+    await watch.press('Enter');
+    await advancing('#human-film');
+    assert.equal(await page.locator('#human-film').evaluate(m=>m.videoWidth),1440);
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(()=>document.getElementById('human-film').paused &&
+      document.activeElement===document.getElementById('watch-human'));
+    await page.keyboard.press('Control+k');
+    await page.locator('#pal-input').fill('human dissection');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(()=>document.activeElement===document.getElementById('updates'));
+  });
+  await check('Trailer failure leaves the lab link and a working retry',async()=>{
+    const pattern='**/assets/dissection/human-dissection.mp4';
+    await page.route(pattern,route=>route.abort());
+    try {
+      await load();
+      await page.locator('#watch-human').click();
+      await page.locator('.film-error').waitFor();
+      assert.ok(await page.locator('#human-preview .enter-lab').isVisible());
+      await page.getByRole('button',{name:'Close trailer'}).click();
+    } finally { await page.unroute(pattern); }
+    await page.locator('#watch-human').click();
+    await advancing('#human-film');
+    await page.keyboard.press('Escape');
+  });
   await check('No uncaught JavaScript exceptions',async()=>assert.deepEqual(errors,[]));
 })().catch(error=>{results.push({name:'Fatal test error',pass:false,error:error.stack});console.error(error);}).finally(async()=>{
   await browser?.close();

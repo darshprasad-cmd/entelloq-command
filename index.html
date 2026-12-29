@@ -957,6 +957,108 @@ footer{
   #veil .pal-foot { display:none; }
   #pal-recover a { flex:1 1 0; padding-inline:5px; }
 }
+/* The update uses a still from the lab's atlas. Only Play requests the film. */
+.nav-links .updates-nav { color:#95f1d5; }
+@media(max-width:1000px) {
+  .hero .launch-copy .sub { margin-block:2px -10px; }
+  .mobile-intro .updates-nav {
+    display:inline-flex; align-items:center; gap:9px; min-height:44px;
+    color:#abf6dc; font:500 15px/1.35 var(--sans);
+  }
+  .mobile-intro .updates-nav::before { content:""; width:7px; height:7px; border-radius:50%; background:#82efc4; }
+}
+@media(min-width:1001px) and (max-width:1370px) {
+  .nav .nav-links { margin-inline:auto; gap:0; }
+  .nav .nav-links :is(a,button) { padding-inline:8px; }
+}
+#updates, #human-preview {
+  --mint:#92f3d3; background:#060e16; color:#f9fcff; text-align:left;
+  border:1px solid #385853; border-radius:20px; overflow:hidden;
+}
+#updates {
+  grid-column:1/-1; position:relative; isolation:isolate; scroll-margin-top:106px;
+  background:radial-gradient(ellipse at 23% 130%,#103631 0,transparent 55%),#050e16;
+}
+.update-art {
+  position:absolute; inset:0 0 0 41%; z-index:-1; overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#000 39%);
+}
+.update-art img {
+  /* Keep the atlas controls outside the photographic area at every ratio. */
+  position:absolute; height:150%; top:-29%; width:132%; max-width:none; left:-16%;
+  object-fit:cover; object-position:50% 56%;
+}
+.update-art::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg,#060f16,rgba(6,15,22,.72) 6%,transparent 36%),
+             linear-gradient(0deg,#020c13a6,transparent 30%,transparent 80%,#020c1344);
+}
+.update-copy { padding:clamp(28px,3vw,46px); position:relative; width:58%; }
+#updates-heading {
+  display:flex; align-items:center; gap:10px; color:var(--mint); font:600 11px/1.4 var(--sans);
+  letter-spacing:.17em; text-transform:uppercase;
+}
+#updates h3 { margin-top:15px; font:400 clamp(40px,4.45vw,73px)/1.04 var(--sans); letter-spacing:-.052em; word-spacing:.095em; }
+#updates h3 em { font-family:Georgia,"Times New Roman",serif; font-weight:400; color:var(--mint); letter-spacing:-.045em; }
+#updates p { margin:14px 0 23px; max-width:min(43ch,90%); font:400 clamp(15px,1.2vw,18px)/1.5 var(--sans); color:#d8e8ec; }
+.update-actions, .film-footer, .film-heading { display:flex; gap:14px 24px; align-items:center; flex-wrap:wrap; }
+.enter-lab, #watch-human:not([hidden]) {
+  display:inline-flex; gap:10px; align-items:center; justify-content:center;
+  min-height:46px; font:600 14px/1.25 var(--sans); letter-spacing:-.01em;
+}
+.enter-lab { padding:11px 20px; border-radius:30px; background:var(--mint); color:#05231e; }
+.enter-lab:hover { background:#c2ffea; }
+#watch-human { color:white; }
+#watch-human:hover, #human-preview button:hover { color:var(--mint); }
+#watch-human span { color:#bcd1d8; font:500 12px/1 var(--sans); font-variant-numeric:tabular-nums; }
+:is(#updates,#human-preview) :is(a,button):focus-visible { outline:3px solid white; outline-offset:3px; }
+#updates:focus-visible { outline:2px solid var(--mint); outline-offset:3px; }
+#human-preview {
+  position:fixed; inset:0; margin:auto; padding:0; overflow-y:auto; overscroll-behavior:contain;
+  width:min(960px,94vw,calc((100dvh - 158px) * 1.7778)); max-width:94vw; max-height:94dvh;
+  min-width:min(94vw,420px); color-scheme:dark;
+}
+#human-preview::backdrop { background:#01080eef; }
+html:has(#human-preview[open]) { overflow:hidden; }
+.film-heading, .film-footer { justify-content:space-between; }
+.film-heading { padding:5px 10px 5px 20px; flex-wrap:nowrap; }
+.film-heading h2 { font:500 18px/1.2 var(--sans); letter-spacing:-.02em; }
+.film-heading button { color:white; width:44px; height:44px; display:grid; place-items:center; border-radius:50%; }
+#human-film { display:block; width:100%; height:auto; aspect-ratio:16/9; background:black; }
+#human-film[hidden] { display:none; }
+.film-description { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.film-error { padding:28px 20px; background:#132734; }
+.film-footer { padding:16px 20px; }
+.film-footer p { flex:1 1 280px; font:400 14px/1.5 var(--sans); color:#d3e2e7; }
+.film-footer strong { color:var(--mint); }
+@media(max-width:960px) {
+  #updates h3 { max-width:9ch; font-size:clamp(43px,6.6vw,60px); }
+  .update-art img { width:160%; left:-30%; }
+  .update-actions { gap:8px 14px; }
+  .update-actions .enter-lab { padding-inline:15px; }
+  #watch-human { gap:7px; }
+  #updates p { max-width:99%; }
+}
+@media(max-width:700px) {
+  #updates { background:#060e16; }
+  .update-art { inset:0 0 auto; height:clamp(210px,58vw,310px); mask-image:none; }
+  .update-art img { width:135%; left:-17.5%; }
+  .update-art::after { background:linear-gradient(0deg,#060e16 0%,#060e1644 42%,transparent 68%); }
+  .update-copy { padding:calc(clamp(210px,58vw,310px) - 41px) clamp(16px,4.6vw,28px) 20px; width:auto; }
+  #updates h3 { margin-top:10px; font-size:clamp(29px,8.65vw,46px); max-width:none; }
+  #updates-heading { font-size:10px; text-shadow:0 1px 4px #000; }
+  #updates p { margin:11px 0 16px; max-width:47ch; }
+  .update-actions { justify-content:space-between; gap:6px; }
+  .update-actions .enter-lab, #watch-human:not([hidden]) { gap:7px; font-size:13px; }
+  #watch-human svg { width:25px; }
+  .film-footer { padding:14px 16px; gap:12px; }
+  .film-footer a { flex:1 0 auto; }
+}
+@media(max-width:600px) { #updates + .starter-pair { margin-top:0; } }
+@media(max-width:365px) {
+  #watch-human span { display:none; }
+  .update-actions .enter-lab { padding-inline:12px; }
+}
 </style>
 </head>
 <body>
@@ -975,6 +1077,7 @@ footer{
       </button>
       <div class="drop-panel" id="drop-panel" role="menu"></div>
     </div>
+    <a href="#updates" class="updates-nav">Updates</a>
     <a href="#dissection">Features</a><a href="#newsroom">Newsroom</a>
     <a href="#leadership">Leadership</a>
     <a href="#company">Company</a>
@@ -1003,7 +1106,7 @@ footer{
         <div class="launch-copy">
           <p class="network-eyebrow">ENTELLOQ NETWORKS</p>
           <h1 id="launch-title"><span class="wide-intro">Understand<br>A More Complex<br><em>World.</em></span><span class="mobile-intro">Explore <em>science.</em></span></h1>
-          <p class="sub"><span class="wide-intro">Entelloq Networks builds AI-native learning experiences that make the world's most complex subjects intuitive, interactive, and real — starting with physics and biology.</span><span class="mobile-intro">Choose a subject or try an activity.</span></p>
+          <p class="sub"><span class="wide-intro">Entelloq Networks builds AI-native learning experiences that make the world's most complex subjects intuitive, interactive, and real — starting with physics and biology.</span><span class="mobile-intro"><a class="updates-nav" href="#updates">New in Biology · Human Dissection <span aria-hidden="true">↘</span></a></span></p>
           <div class="hero-cta"><a class="btn primary" href="#products">Explore Our Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="watch-guide" href="#tutorials"><span class="play-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span>Explore the Guides<small>Two guided walkthroughs</small></span></a></div>
         </div>
         <div class="world-cards" aria-label="Explore Physics, Biology and the dissection lab">
@@ -1027,6 +1130,29 @@ footer{
           <div class="world-copy"><h2>Inside<span class="wide-intro"><br></span> the lab</h2><p>Life, layer by layer.</p><a class="world-lab-link" href="#dissection">Watch the lab <span aria-hidden="true">↗</span></a></div>
         </article>
         </div>
+        <section id="updates" aria-labelledby="updates-heading" tabindex="-1">
+          <div class="update-art">
+            <img src="assets/dissection/human-thorax.webp" width="1672" height="941" decoding="async" fetchpriority="low"
+                 alt="Anatomy atlas illustration of forceps lifting the sac around the heart between the lungs.">
+          </div>
+          <div class="update-copy">
+            <h2 id="updates-heading">
+              <svg width="31" height="16" viewBox="0 0 31 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M0 8h8l3-6 5 12 4-9 2 3h9"/></svg>
+              Entelloq Updates
+            </h2>
+            <h3>Human <em>Dissection</em></h3>
+            <p>Lift a muscle and see what lies beneath. Use hand tracking, touch or a mouse in Biology Entelloq’s 3D lab.</p>
+            <div class="update-actions">
+              <a class="enter-lab" href="https://biology.entelloq.com/dissection/">Open the lab
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+              </a>
+              <button type="button" id="watch-human" aria-haspopup="dialog" aria-controls="human-preview" hidden>
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><circle cx="15" cy="15" r="14" stroke="currentColor"/><path fill="currentColor" d="M12 9.7 21 15l-9 5.3Z"/></svg>
+                Watch trailer <span>0:16</span>
+              </button>
+            </div>
+          </div>
+        </section>
         <div class="starter-pair">
           <section class="starter-guide ray-guide" aria-labelledby="ray-title">
             <header>
@@ -1386,6 +1512,22 @@ footer{
   </section>
 </main>
 
+<dialog id="human-preview" aria-labelledby="film-title">
+  <div class="film-heading">
+    <h2 id="film-title">Human Dissection</h2>
+    <button type="button" aria-label="Close trailer" autofocus>
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 4 14 14M4 18 18 4"/></svg>
+    </button>
+  </div>
+  <video id="human-film" data-src="assets/dissection/human-dissection.mp4" controls playsinline preload="none"
+         width="1440" height="810" aria-label="Human Dissection in Biology Entelloq, silent trailer" aria-describedby="film-description"></video>
+  <p id="film-description" class="film-description">Between atlas views of the chest and heart, a probe selects the pectoralis major. The muscle rotates in 3D. Forceps lift it to reveal the smaller pectoralis minor.</p>
+  <p class="film-error" role="status" hidden>The trailer couldn’t load. You can still open the lab.</p>
+  <div class="film-footer">
+    <p>For hand tracking, choose <strong>Use my hands</strong> and allow camera access. On smaller screens, tap <strong>Hands</strong> first.</p>
+    <a class="enter-lab" href="https://biology.entelloq.com/dissection/">Open the lab <span aria-hidden="true">↗</span></a>
+  </div>
+</dialog>
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -1542,6 +1684,8 @@ const TOPICS = [
 ];
 
 const ACTIONS = [
+  { title:'Human Dissection', sub:'Entelloq Updates · Biology lab and trailer', icon:'biology', accent:'#7BA815',
+    anchor:'#updates', keywords:['entelloq updates','human anatomy','3d dissection','hand tracking','human dissection lab','human dissection trailer'] },
   { title:'The AI Tutor Has Entered the Classroom', sub:'South Asian Herald · December 20, 2026', icon:'press', accent:'#91c5ef',
     ext:'https://southasianherald.com/the-ai-tutor-has-entered-the-classroom/',
     keywords:['ai tutor','classroom','december','clipping','newspaper','herald','south asian herald','press','latest coverage'] },
@@ -1973,7 +2117,11 @@ function goResult(r){
   if (r.activity) return location.assign(r.link.href);
   if (r.p) return launch(r.p.id);
   if (r.a.ext) return window.open(r.a.ext, '_blank', 'noopener');
-  if (r.a.anchor) document.querySelector(r.a.anchor)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  if (r.a.anchor) {
+    const destination = document.querySelector(r.a.anchor);
+    if (destination?.hasAttribute('tabindex')) destination.focus({preventScroll:true});
+    destination?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  }
 }
 
 let paletteOpener, paletteFocus;
@@ -2022,6 +2170,7 @@ list.addEventListener('mousemove', e => {
   if (it && +it.dataset.i !== sel){ sel = +it.dataset.i; renderResults(); }
 });
 document.addEventListener('keydown', e => {
+  if (document.getElementById('human-preview').open) return;
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); veil.classList.contains('open') ? closePalette() : openPalette(); return; }
   if (e.key === '/' && !veil.classList.contains('open') && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); openPalette(); return; }
   if (e.key === 'Escape'){ setDrop(false); if (switcher.classList.contains('open')){ closeSwitcher(); return; } }

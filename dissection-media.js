@@ -5,6 +5,9 @@
   if (!hero || !toggle) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clips = [...document.querySelectorAll('.dissection-grid video,.sandbox-grid video')];
+  const preview = document.querySelector('#human-preview');
+  const film = document.querySelector('#human-film');
+  const watch = document.querySelector('#watch-human');
   let visible = false;
   let manuallyPaused = false;
   let manuallyStarted = false;
@@ -26,7 +29,7 @@
   }
   function sync() {
     const automatic = !reduced.matches && !document.body.classList.contains('motion-paused') && !navigator.connection?.saveData;
-    if (!failed && visible && !document.hidden && !manuallyPaused && (automatic || manuallyStarted)) {
+    if (!preview?.open && !failed && visible && !document.hidden && !manuallyPaused && (automatic || manuallyStarted)) {
       load(hero);
       hero.play().catch(() => { updateButton(); });
     } else {
@@ -47,6 +50,33 @@
   hero.addEventListener('play', updateButton);
   hero.addEventListener('pause', updateButton);
   hero.addEventListener('error', () => { failed = true; hero.pause(); updateButton(); });
+
+  if (watch && preview?.showModal && film) {
+    const error = preview.querySelector('.film-error');
+    watch.hidden = false;
+    watch.addEventListener('click', () => {
+      preview.showModal();
+      hero.pause();
+      clips.forEach(clip => clip.pause());
+      film.hidden = false;
+      error.hidden = true;
+      load(film);
+      // Native controls remain available if the browser blocks playback.
+      film.play().catch(() => {});
+    });
+    film.addEventListener('error', () => {
+      film.hidden = true;
+      error.hidden = false;
+      delete film.dataset.loaded;
+    });
+    preview.querySelector('button').addEventListener('click', () => preview.close());
+    preview.addEventListener('close', () => {
+      film.pause();
+      if (film.readyState) film.currentTime = 0;
+      watch.focus({preventScroll:true});
+      sync();
+    });
+  }
 
   if ('IntersectionObserver' in window) {
     const heroObserver = new IntersectionObserver(entries => {
@@ -74,7 +104,10 @@
     });
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) clips.forEach(clip => clip.pause());
+    if (document.hidden) {
+      clips.forEach(clip => clip.pause());
+      film?.pause();
+    }
     sync();
   });
   new MutationObserver(() => {

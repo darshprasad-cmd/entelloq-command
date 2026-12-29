@@ -982,16 +982,15 @@ footer{
 .update-art {
   position:absolute; inset:0 0 0 41%; z-index:-1; overflow:hidden;
   mask-image:linear-gradient(90deg,transparent,#000 39%);
+  background:radial-gradient(ellipse at 59% 47%,#1e4a4b 0%,#0a202a 38%,transparent 69%);
 }
 .update-art img {
-  /* Keep the atlas controls outside the photographic area at every ratio. */
-  position:absolute; height:150%; top:-29%; width:132%; max-width:none; left:-16%;
-  object-fit:cover; object-position:50% 56%;
+  position:absolute; height:100%; top:0; width:80%; max-width:none; left:20%;
+  object-fit:contain; object-position:center;
 }
 .update-art::after {
   content:""; position:absolute; inset:0;
-  background:linear-gradient(90deg,#060f16,rgba(6,15,22,.72) 6%,transparent 36%),
-             linear-gradient(0deg,#020c13a6,transparent 30%,transparent 80%,#020c1344);
+  background:linear-gradient(90deg,#060f16,rgba(6,15,22,.72) 6%,transparent 36%);
 }
 .update-copy { padding:clamp(28px,3vw,46px); position:relative; width:58%; }
 #updates-heading {
@@ -1032,9 +1031,11 @@ html:has(#human-preview[open]) { overflow:hidden; }
 .film-footer { padding:16px 20px; }
 .film-footer p { flex:1 1 280px; font:400 14px/1.5 var(--sans); color:#d3e2e7; }
 .film-footer strong { color:var(--mint); }
+.film-credit { display:block; margin-top:5px; font-size:12px; color:#afc2cd; }
+.film-credit a { text-decoration:underline; text-underline-offset:2px; }
 @media(max-width:960px) {
   #updates h3 { max-width:9ch; font-size:clamp(43px,6.6vw,60px); }
-  .update-art img { width:160%; left:-30%; }
+  .update-art img { width:83%; left:17%; }
   .update-actions { gap:8px 14px; }
   .update-actions .enter-lab { padding-inline:15px; }
   #watch-human { gap:7px; }
@@ -1043,9 +1044,10 @@ html:has(#human-preview[open]) { overflow:hidden; }
 @media(max-width:700px) {
   #updates { background:#060e16; }
   .update-art { inset:0 0 auto; height:clamp(210px,58vw,310px); mask-image:none; }
-  .update-art img { width:135%; left:-17.5%; }
-  .update-art::after { background:linear-gradient(0deg,#060e16 0%,#060e1644 42%,transparent 68%); }
-  .update-copy { padding:calc(clamp(210px,58vw,310px) - 53px) clamp(16px,4.6vw,28px) 20px; width:auto; }
+  .update-art { background:radial-gradient(ellipse at center,#193e43,transparent 72%); }
+  .update-art img { width:100%; left:0; }
+  .update-art::after { background:none; }
+  .update-copy { padding:clamp(210px,58vw,310px) clamp(16px,4.6vw,28px) 20px; width:auto; }
   #updates h3 { margin-top:10px; font-size:clamp(29px,8.65vw,46px); max-width:none; }
   #updates-heading { font-size:10px; text-shadow:0 1px 4px #000; }
   #updates p { margin:11px 0 16px; max-width:47ch; }
@@ -1133,8 +1135,8 @@ html:has(#human-preview[open]) { overflow:hidden; }
         </div>
         <section id="updates" aria-labelledby="updates-heading" tabindex="-1">
           <div class="update-art">
-            <img src="assets/dissection/human-thorax.webp" width="1672" height="941" decoding="async" fetchpriority="low"
-                 alt="Anatomy atlas illustration of forceps lifting the sac around the heart between the lungs.">
+            <img src="assets/dissection/human-skull.webp" width="1200" height="1200" decoding="async" fetchpriority="low"
+                 alt="Biology Entelloq’s 3D skull model with the movable lower jaw shown in teal.">
           </div>
           <div class="update-copy">
             <h2 id="updates-heading">
@@ -1142,7 +1144,7 @@ html:has(#human-preview[open]) { overflow:hidden; }
               Entelloq Updates
             </h2>
             <h3>Human <em>Dissection</em></h3>
-            <p>Lift a muscle and see what lies beneath. Use hand tracking, touch or a mouse in Biology Entelloq’s 3D lab.</p>
+            <p>Explore the skull or lift a chest muscle in Biology Entelloq. Use hand tracking, touch or a mouse.</p>
             <div class="update-actions">
               <a class="enter-lab" href="https://biology.entelloq.com/dissection/">Open the lab
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
@@ -1520,12 +1522,13 @@ html:has(#human-preview[open]) { overflow:hidden; }
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 4 14 14M4 18 18 4"/></svg>
     </button>
   </div>
-  <video id="human-film" data-src="assets/dissection/human-dissection.mp4?v=network" controls playsinline preload="none"
+  <video id="human-film" data-src="assets/dissection/human-dissection.mp4?v=skull" poster="assets/dissection/human-film-cover.webp" controls playsinline preload="none"
          width="1440" height="810" aria-label="Human Dissection in Biology Entelloq, silent trailer" aria-describedby="film-description"></video>
-  <p id="film-description" class="film-description">Between atlas views of the chest and heart, a probe selects the pectoralis major. The muscle rotates in 3D. Forceps lift it to reveal the smaller pectoralis minor.</p>
+  <p id="film-description" class="film-description">A skull turns to show its eye sockets and teal lower jaw. A probe selects the pectoralis major. The muscle rotates in 3D. Forceps lift it to reveal the smaller pectoralis minor. The film ends on the rotating skull.</p>
   <p class="film-error" role="status" hidden>The trailer couldn’t load. You can still open the lab.</p>
   <div class="film-footer">
-    <p>For hand tracking, choose <strong>Use my hands</strong> and allow camera access. On smaller screens, tap <strong>Hands</strong> first.</p>
+    <p>For hand tracking, choose <strong>Use my hands</strong> and allow camera access. On smaller screens, tap <strong>Hands</strong> first.
+      <small class="film-credit">Models adapted from <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a> © The Database Center for Life Science · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small></p>
     <a class="enter-lab" href="https://biology.entelloq.com/dissection/">Open the lab <span aria-hidden="true">↗</span></a>
   </div>
 </dialog>

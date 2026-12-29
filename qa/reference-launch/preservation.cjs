@@ -183,7 +183,9 @@ if (process.argv.includes('--capture-baseline')) {
   const expectedResources=[classroomResource,ceoResource,videoResource,...baseline.data.RESOURCES.filter(item=>
     item.t!=='Quant Entelloq passes 700 registered users'&&item.launch!=='quant').map(item=>
       item.launch==='biology'?{...item,lbl:'BIOLOGY'}:item),guideResource];
-  const expectedActions=[classroomAction,ceoAction,...baseline.data.ACTIONS.slice(0,2),videoAction,...baseline.data.ACTIONS.slice(2)];
+  const humanAction={title:'Human Dissection',sub:'Entelloq Updates · Biology lab and trailer',anchor:'#updates',
+    keywords:['entelloq updates','human anatomy','3d dissection','hand tracking','human dissection lab','human dissection trailer']};
+  const expectedActions=[humanAction,classroomAction,ceoAction,...baseline.data.ACTIONS.slice(0,2),videoAction,...baseline.data.ACTIONS.slice(2)];
   for(const [key,expected] of Object.entries({PRODUCTS:expectedProducts,TOPICS:baseline.data.TOPICS.filter(topic=>topic[1]!=='quant'),
     ACTIONS:expectedActions,RESOURCES:expectedResources,PROOF:baseline.data.PROOF.filter(item=>item.launch!=='quant')})){
     check(()=>assert.deepEqual(current.data[key],expected,key+' differs beyond the approved roster/media refresh and press addition'));
@@ -206,8 +208,10 @@ if (process.argv.includes('--capture-baseline')) {
   check(()=>assert.ok(html.includes('id="dissection"'),'Missing recorded features section'));
   check(()=>assert.ok(normalize(sectionHTML(html,'dissection')).includes('Learning, in motion.'),'Missing requested feature heading'));
   const videos=[...html.matchAll(/<video\b[^>]*>[\s\S]*?<\/video>/gi)].map(match=>match[0]);
-  check(()=>assert.equal(videos.length,6,'Expected standalone hero, three dissection clips and two sandbox clips'));
-  for(const id of ['dissection-01','dissection-02','dissection-03','sandbox-01','sandbox-02']){
+  check(()=>assert.match(sectionHTML(html,'updates'),/Entelloq Updates/));
+  check(()=>assert.match(sectionHTML(html,'updates'),/href="https:\/\/biology\.entelloq\.com\/dissection\/"/));
+  check(()=>assert.equal(videos.length,7,'Expected hero, Human Dissection trailer, three dissection clips and two sandbox clips'));
+  for(const id of ['human-film','dissection-01','dissection-02','dissection-03','sandbox-01','sandbox-02']){
     check(()=>assert.equal(videos.filter(video=>video.includes('id="'+id+'"')).length,1,'Recorded clip must remain unique: '+id));
   }
   for(const video of videos){
@@ -233,5 +237,5 @@ if (process.argv.includes('--capture-baseline')) {
     check(() => new Function(match[2]));
   }
   if (failures.length) { console.error(failures.join('\n\n')); process.exitCode=1; }
-  else console.log('Preserved unaffected content, founder portrait, scientific topics, controls and recordings. Verified 2 products, 11 topics, 7 actions, 8 newsroom items and the December press addition; retired trading copy/banner absent.');
+  else console.log('Preserved unaffected content, founder portrait, scientific topics, controls and recordings. Verified 2 products, 11 topics, 8 actions, 8 newsroom items and the Human Dissection update.');
 }

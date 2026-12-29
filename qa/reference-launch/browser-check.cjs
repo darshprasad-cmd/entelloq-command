@@ -328,7 +328,7 @@ async function clickEscape(opener,panel,cls='open') {
     await skull.evaluate(img=>img.decode());
     assert.ok(await skull.evaluate(img=>img.naturalWidth===1200 && img.src.endsWith('/human-skull.webp')));
     assert.match(await page.locator('#human-film').getAttribute('poster'), /human-film-cover\.webp$/);
-    assert.match(await page.locator('#film-description').textContent(), /rotating skull/);
+    assert.match(await page.locator('#film-description').textContent(), /rotating brain.*rotating skull/);
     for (const selector of ['#updates .enter-lab','#human-preview .enter-lab']) {
       assert.equal(await page.locator(selector).getAttribute('href'),'https://biology.entelloq.com/dissection/');
     }

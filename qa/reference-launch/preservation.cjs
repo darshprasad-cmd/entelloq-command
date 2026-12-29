@@ -218,7 +218,7 @@ if (process.argv.includes('--capture-baseline')) {
     check(()=>assert.match(video,/\bpreload="none"/,'Video should defer downloads'));
     check(()=>assert.match(video,/\bplaysinline\b/,'Video should play inline on mobile'));
     check(()=>assert.doesNotMatch(video,/\s(?:src|autoplay)=|\sautoplay(?:\s|>)/,'Video must be lazy loaded without eager autoplay'));
-    const source=video.match(/\bdata-src="([^"]+\.mp4)"/)?.[1];
+    const source=video.match(/\bdata-src="([^"?]+\.mp4)(?:\?v=[\w-]+)?"/)?.[1];
     check(()=>assert.ok(source&&fs.statSync(path.join(root,source)).size>1000,'Missing recorded video source'));
   }
   check(() => assert.equal(current.founderPortraitSha256, baseline.founderPortraitSha256, 'Founder portrait changed'));

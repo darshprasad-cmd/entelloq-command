@@ -998,6 +998,7 @@ footer{
   display:flex; align-items:center; gap:10px; color:var(--mint); font:600 11px/1.4 var(--sans);
   letter-spacing:.17em; text-transform:uppercase;
 }
+#updates-heading img { border-radius:22%; outline:1px solid #c9e8ff40; }
 #updates h3 { margin-top:15px; font:400 clamp(40px,4.45vw,73px)/1.04 var(--sans); letter-spacing:-.052em; word-spacing:.095em; }
 #updates h3 em { font-family:Georgia,"Times New Roman",serif; font-weight:400; color:var(--mint); letter-spacing:-.045em; }
 #updates p { margin:14px 0 23px; max-width:min(43ch,90%); font:400 clamp(15px,1.2vw,18px)/1.5 var(--sans); color:#d8e8ec; }
@@ -1044,7 +1045,7 @@ html:has(#human-preview[open]) { overflow:hidden; }
   .update-art { inset:0 0 auto; height:clamp(210px,58vw,310px); mask-image:none; }
   .update-art img { width:135%; left:-17.5%; }
   .update-art::after { background:linear-gradient(0deg,#060e16 0%,#060e1644 42%,transparent 68%); }
-  .update-copy { padding:calc(clamp(210px,58vw,310px) - 41px) clamp(16px,4.6vw,28px) 20px; width:auto; }
+  .update-copy { padding:calc(clamp(210px,58vw,310px) - 53px) clamp(16px,4.6vw,28px) 20px; width:auto; }
   #updates h3 { margin-top:10px; font-size:clamp(29px,8.65vw,46px); max-width:none; }
   #updates-heading { font-size:10px; text-shadow:0 1px 4px #000; }
   #updates p { margin:11px 0 16px; max-width:47ch; }
@@ -1137,7 +1138,7 @@ html:has(#human-preview[open]) { overflow:hidden; }
           </div>
           <div class="update-copy">
             <h2 id="updates-heading">
-              <svg width="31" height="16" viewBox="0 0 31 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M0 8h8l3-6 5 12 4-9 2 3h9"/></svg>
+              <img data-mark src="data:," width="40" height="40" alt="">
               Entelloq Updates
             </h2>
             <h3>Human <em>Dissection</em></h3>
@@ -1519,7 +1520,7 @@ html:has(#human-preview[open]) { overflow:hidden; }
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 4 14 14M4 18 18 4"/></svg>
     </button>
   </div>
-  <video id="human-film" data-src="assets/dissection/human-dissection.mp4" controls playsinline preload="none"
+  <video id="human-film" data-src="assets/dissection/human-dissection.mp4?v=network" controls playsinline preload="none"
          width="1440" height="810" aria-label="Human Dissection in Biology Entelloq, silent trailer" aria-describedby="film-description"></video>
   <p id="film-description" class="film-description">Between atlas views of the chest and heart, a probe selects the pectoralis major. The muscle rotates in 3D. Forceps lift it to reveal the smaller pectoralis minor.</p>
   <p class="film-error" role="status" hidden>The trailer couldn’t load. You can still open the lab.</p>

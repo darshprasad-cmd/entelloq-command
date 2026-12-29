@@ -319,6 +319,10 @@ async function clickEscape(opener,panel,cls='open') {
     const watch=page.locator('#watch-human');
     await page.locator('.updates-nav:visible').click();
     await page.waitForURL('**/#updates');
+    const mark=page.locator('#updates-heading img');
+    await mark.evaluate(image=>image.decode());
+    assert.ok(await mark.isVisible());
+    assert.ok(await mark.evaluate(image=>image.src===document.querySelector('.brand img').src && image.naturalWidth>0));
     assert.equal(await page.locator('#human-film').getAttribute('src'),null);
     for (const selector of ['#updates .enter-lab','#human-preview .enter-lab']) {
       assert.equal(await page.locator(selector).getAttribute('href'),'https://biology.entelloq.com/dissection/');
@@ -335,7 +339,7 @@ async function clickEscape(opener,panel,cls='open') {
     await page.waitForFunction(()=>document.activeElement===document.getElementById('updates'));
   });
   await check('Trailer failure leaves the lab link and a working retry',async()=>{
-    const pattern='**/assets/dissection/human-dissection.mp4';
+    const pattern='**/assets/dissection/human-dissection.mp4*';
     await page.route(pattern,route=>route.abort());
     try {
       await load();
